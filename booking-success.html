@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Success | CricBook</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .success-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 60vh;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    
+    .success-icon {
+      width: 100px;
+      height: 100px;
+      background-color: rgba(46, 213, 115, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 30px;
+      color: var(--success);
+      box-shadow: 0 0 30px rgba(46, 213, 115, 0.2);
+    }
+    
+    .success-icon svg {
+      width: 50px;
+      height: 50px;
+    }
+    
+    .booking-ref {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 15px 30px;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 1.25rem;
+      letter-spacing: 2px;
+      margin: 20px 0;
+      border: 1px dashed var(--surface-border);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="navbar-placeholder"></div>
+
+  <main class="page-content">
+    <div class="container success-container">
+      <div class="success-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      
+      <h1 class="mb-2">Booking Confirmed!</h1>
+      <p class="text-muted" style="max-width: 500px">Your cricket ground has been successfully booked. An email confirmation has been sent to your registered email address.</p>
+      
+      <div class="booking-ref">
+        Ref: <span id="ref-id" class="text-primary">Loading...</span>
+      </div>
+      
+      <div class="mt-4" style="display: flex; gap: 15px;">
+        <a href="dashboard.html" class="btn btn-primary">View Dashboard</a>
+        <a href="index.html" class="btn btn-secondary">Back to Home</a>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/booking.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const bId = params.get('b_id');
+      const refEl = document.getElementById('ref-id');
+      
+      if(bId) {
+        refEl.textContent = bId;
+        
+        // Inject details if BookingService is loaded
+        if (typeof BookingService !== 'undefined') {
+            const bookings = BookingService.getAllBookings();
+            const b = bookings.find(x => x.id === bId);
+            if(b) {
+                const detailsHtml = `
+                    <div style="margin: 20px 0; background: var(--surface-color); padding: 20px; border-radius: 8px; text-align: left; display: inline-block; min-width: 300px;">
+                        <h4 class="mb-2" style="border-bottom: 1px solid var(--surface-border); padding-bottom: 10px; color: var(--text-main);">Booking Details</h4>
+                        <div style="margin-bottom: 5px;"><strong class="text-muted" style="display:inline-block; width:80px;">Ground:</strong> ${b.groundName}</div>
+                        <div style="margin-bottom: 5px;"><strong class="text-muted" style="display:inline-block; width:80px;">Date:</strong> ${new Date(b.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</div>
+                        <div style="margin-bottom: 5px;"><strong class="text-muted" style="display:inline-block; width:80px;">Time:</strong> ${b.time}</div>
+                        <div style="margin-bottom: 5px;"><strong class="text-muted" style="display:inline-block; width:80px;">Paid:</strong> ₹${b.price}</div>
+                    </div>
+                `;
+                refEl.parentElement.insertAdjacentHTML('afterend', detailsHtml);
+            }
+        }
+      } else {
+        refEl.textContent = 'CB-' + Math.floor(Math.random() * 90000 + 10000);
+      }
+    });
+  </script>
+</body>
+</html>

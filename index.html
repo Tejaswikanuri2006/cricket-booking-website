@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CricBook | Premium Cricket Ground Booking</title>
+  <meta name="description" content="Book premium cricket grounds instantly with CricBook. Find the best pitches for your next match.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    /* Hero Section */
+    .hero {
+      position: relative;
+      height: 80vh;
+      min-height: 500px;
+      display: flex;
+      align-items: center;
+      background-image: linear-gradient(to right, rgba(6, 9, 12, 0.9) 0%, rgba(6, 9, 12, 0.4) 100%), url('images/banner.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+    
+    .hero-content {
+      max-width: 600px;
+    }
+    
+    .hero-title {
+      font-size: 4rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      line-height: 1.1;
+    }
+    
+    .hero-title span {
+      background: linear-gradient(90deg, #fff, var(--primary-color));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .hero-text {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+    }
+    
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+    }
+    
+    /* Features Section */
+    .features {
+      padding: 100px 0;
+      background-color: var(--secondary-color);
+    }
+    
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+    
+    .feature-card {
+      padding: 40px 30px;
+      text-align: center;
+      border-radius: 12px;
+      transition: var(--transition);
+      background: linear-gradient(145deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0) 100%);
+      border: 1px solid var(--surface-border);
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(57, 255, 20, 0.3);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    
+    .feature-icon {
+      width: 70px;
+      height: 70px;
+      background: rgba(57, 255, 20, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 25px;
+      color: var(--primary-color);
+    }
+    
+    .feature-title {
+      font-size: 1.25rem;
+      margin-bottom: 15px;
+    }
+    
+    .feature-text {
+      color: var(--text-muted);
+    }
+
+    /* Quick CTA */
+    .cta-section {
+      padding: 80px 0;
+      background: linear-gradient(45deg, #06090c, #0a1118);
+      border-top: 1px solid var(--surface-border);
+    }
+    
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.5rem;
+      }
+      .hero-buttons {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Dynamic Navbar -->
+  <div id="navbar-placeholder"></div>
+
+  <main class="page-content">
+    <section class="hero">
+      <div class="container hero-content">
+        <h1 class="hero-title">Own The <span>Pitch.</span></h1>
+        <p class="hero-text">Book premium professional and local cricket grounds in seconds. Experience state-of-the-art facilities and perfect pitches.</p>
+        <div class="hero-buttons">
+          <a href="grounds.html" class="btn btn-primary" style="padding: 15px 30px; font-size: 1.1rem;">Book a Ground</a>
+          <a href="#how-it-works" class="btn btn-secondary" style="padding: 15px 30px; font-size: 1.1rem;">Learn More</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="features">
+      <div class="container">
+        <h2 class="section-title">Why Choose CricBook</h2>
+        
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <!-- Inline SVG for performance -->
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+            <h3 class="feature-title">Instant Booking</h3>
+            <p class="feature-text">Real-time availability and immediate confirmation. No waiting, no phone calls required.</p>
+          </div>
+          
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            </div>
+            <h3 class="feature-title">Verified Grounds</h3>
+            <p class="feature-text">Every pitch is physically inspected for quality, outfield safety, and facility standards.</p>
+          </div>
+          
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            </div>
+            <h3 class="feature-title">Best Rates</h3>
+            <p class="feature-text">Transparent pricing with no hidden fees. Exclusive discounts for registered users.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="cta-section text-center">
+      <div class="container">
+        <h2>Ready to play?</h2>
+        <p class="text-muted mt-2 mb-4" style="max-width: 500px; margin: 0 auto;">Join thousands of players connecting with the best grounds in the city.</p>
+        <div class="auth-guest">
+          <a href="register.html" class="btn btn-primary" style="padding: 12px 25px;">Create Account</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dynamic Footer -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

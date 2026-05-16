@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | CricBook</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <div id="navbar-placeholder"></div>
+
+  <main class="page-content auth-page">
+    <div class="auth-card glass-panel">
+      <div class="auth-header">
+        <h1 class="auth-title">Welcome Back</h1>
+        <p class="auth-subtitle">Sign in to your account to book grounds</p>
+      </div>
+      
+      <form id="login-form">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+          <span class="form-error" id="email-error">Please enter a valid email address</span>
+        </div>
+        
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" class="form-control" placeholder="Enter your password" required>
+          <span class="form-error" id="password-error">Password is required</span>
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px; padding: 14px;">Log In</button>
+      </form>
+      
+      <div class="auth-footer">
+        <p>Don't have an account? <a href="register.html">Sign Up</a></p>
+      </div>
+
+      <div class="demo-credentials" style="margin-top: 25px; padding-top: 20px; border-top: 1px solid var(--surface-border); text-align: left; font-size: 0.9rem; color: var(--text-muted); line-height: 1.5;">
+        <h4 style="margin-bottom: 12px; color: var(--text-main); font-size: 1rem;">Demo Login Credentials for Testing</h4>
+        <ul style="list-style-type: none; padding: 0;">
+          <li style="margin-bottom: 8px;"><strong>Admin Account:</strong><br>Email: admin@cricket.com<br>Password: Admin@123</li>
+          <li style="margin-bottom: 8px;"><strong>User Account 1:</strong><br>Email: tejaswi@gmail.com<br>Password: Tejaswi@123</li>
+          <li style="margin-bottom: 8px;"><strong>User Account 2:</strong><br>Email: player1@gmail.com<br>Password: Player@123</li>
+          <li><strong>User Account 3:</strong><br>Email: testuser@gmail.com<br>Password: Test@123</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

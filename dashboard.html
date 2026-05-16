@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | CricBook</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/booking.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <div id="navbar-placeholder"></div>
+
+  <main class="page-content container" style="padding: 40px 20px;">
+    
+    <!-- Auth protection check handled by inline JS -->
+    
+    <div class="dashboard-header">
+      <div>
+        <h1>My Dashboard</h1>
+        <p class="text-muted" id="welcome-msg">Welcome back!</p>
+      </div>
+      <a href="grounds.html" class="btn btn-primary">Book New Ground</a>
+    </div>
+
+    <div class="dashboard-stats">
+      <div class="stat-card glass-panel">
+        <div class="stat-value" id="stat-total">0</div>
+        <div class="stat-label">Total Bookings</div>
+      </div>
+      <div class="stat-card glass-panel">
+        <div class="stat-value" id="stat-upcoming" style="color: var(--success)">0</div>
+        <div class="stat-label">Upcoming Matches</div>
+      </div>
+      <div class="stat-card glass-panel">
+        <div class="stat-value" id="stat-spent">₹0</div>
+        <div class="stat-label">Total Spent</div>
+      </div>
+    </div>
+
+    <h2 class="mb-3">Booking History</h2>
+    
+    <div id="empty-state" style="display: none; padding: 40px; text-align: center;" class="glass-panel">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.5" class="mb-3"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+      <h3 style="color: var(--text-muted)">No bookings found</h3>
+      <p class="text-muted mt-2">You haven't booked any grounds yet.</p>
+    </div>
+
+    <div class="booking-list" id="dashboard-booking-list">
+      <!-- Injected by booking.js -->
+    </div>
+
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/booking.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Protect Route
+      if (!AuthService.isLoggedIn()) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      // Update greeting
+      const user = AuthService.getUser();
+      if(user && user.name) {
+        document.getElementById('welcome-msg').textContent = `Welcome back, ${user.name}!`;
+      }
+      
+      // Load dashboard data
+      if (typeof BookingService !== 'undefined') {
+        BookingService.renderDashboard();
+      }
+    });
+  </script>
+</body>
+</html>

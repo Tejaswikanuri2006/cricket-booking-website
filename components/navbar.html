@@ -1,0 +1,152 @@
+<nav class="navbar glass-panel">
+  <div class="container navbar-container">
+    <a href="index.html" class="navbar-brand">
+      <img src="images/logo.png" alt="CricBook Logo" class="logo">
+      <span>CricBook</span>
+    </a>
+    
+    <button class="menu-toggle" aria-label="Toggle navigation" id="mobile-menu-btn">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    
+    <ul class="navbar-nav" id="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="grounds.html" class="nav-link">Grounds</a></li>
+      
+      <!-- Dynamic list items (handled by JS auth state) -->
+      <li class="auth-guest"><a href="login.html" class="nav-link">Login</a></li>
+      <li class="auth-guest"><a href="register.html" class="btn btn-primary btn-sm">Sign Up</a></li>
+      
+      <li class="auth-user" style="display: none;"><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+      <li class="auth-user" style="display: none;"><a href="#" id="logout-btn" class="nav-link">Logout</a></li>
+    </ul>
+  </div>
+</nav>
+
+<style>
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-radius: 0;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    padding: 15px 0;
+  }
+  
+  .navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+  
+  .navbar-brand span {
+    background: linear-gradient(90deg, #fff, var(--primary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .logo {
+    height: 36px;
+    width: auto;
+    border-radius: 8px;
+  }
+  
+  .navbar-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  
+  .nav-link {
+    font-weight: 500;
+    transition: var(--transition);
+    position: relative;
+    padding: 5px 0;
+  }
+  
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-color);
+    transition: var(--transition);
+  }
+  
+  .nav-link:hover::after, .nav-link.active::after {
+    width: 100%;
+  }
+  
+  .nav-link:hover, .nav-link.active {
+    color: var(--primary-color);
+  }
+  
+  .menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 6px;
+    padding: 5px;
+  }
+  
+  .menu-toggle span {
+    display: block;
+    width: 25px;
+    height: 2px;
+    background-color: var(--text-main);
+    border-radius: 2px;
+    transition: var(--transition);
+  }
+
+  /* Keep mobile styles here for encapsulation */
+  @media (max-width: 768px) {
+    .menu-toggle {
+      display: flex;
+    }
+    
+    .navbar-nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background-color: var(--secondary-color);
+      flex-direction: column;
+      padding: 20px;
+      gap: 20px;
+      border-bottom: 1px solid var(--surface-border);
+      clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+      transition: clip-path 0.3s ease-in-out;
+    }
+    
+    .navbar-nav.show {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+    
+    .navbar-nav li {
+      width: 100%;
+      text-align: center;
+    }
+    
+    .navbar-nav .btn {
+      display: block;
+      width: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,50 @@
+/* Responsive utilities and adjustments */
+
+/* Tablet & Smaller Desktop */
+@media (max-width: 992px) {
+  .container {
+    padding: 0 15px;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+  }
+}
+
+/* Mobile Devices */
+@media (max-width: 768px) {
+  body {
+    font-size: 15px;
+  }
+  
+  .section-title {
+    font-size: 1.75rem;
+    margin-bottom: 2rem;
+  }
+  
+  /* Dashboard responsive */
+  .dashboard-stats {
+    grid-template-columns: 1fr;
+  }
+  
+  .booking-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  
+  .booking-item-meta {
+    flex-direction: column;
+    gap: 5px;
+  }
+  
+  .booking-item-action {
+    width: 100%;
+    text-align: right;
+  }
+  
+  /* Auth forms */
+  .auth-card {
+    padding: 30px 20px;
+  }
+}

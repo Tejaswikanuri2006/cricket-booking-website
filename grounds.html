@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Available Grounds | CricBook</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/booking.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <div id="navbar-placeholder"></div>
+
+  <main class="page-content" style="padding: 60px 0;">
+    <div class="container">
+      <h1 class="section-title">Select a Ground</h1>
+      
+      <div class="grounds-grid" id="grounds-container">
+        <!-- Grounds dynamically loaded via JS -->
+      </div>
+    </div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    // Inline ground data for demonstration
+    const groundsDb = [
+      {
+        id: "g1",
+        name: "Spartan Arena Stadium",
+        location: "Downtown Complex, Sector 45",
+        image: "images/ground2.jpg",
+        price: 2500,
+        features: ["Floodlights", "Turf Pitch", "Pavilion", "Parking"],
+        type: "Premium"
+      },
+      {
+        id: "g2",
+        name: "Greenways Local Pitch",
+        location: "Kothrud South",
+        image: "images/ground1.jpg",
+        price: 1200,
+        features: ["Matting Pitch", "Net Practice", "Refreshments"],
+        type: "Standard"
+      },
+      {
+        id: "g3",
+        name: "Lords Turf Center",
+        location: "Viman Nagar",
+        image: "images/banner.jpg",
+        price: 3500,
+        features: ["International Standard", "Floodlights", "Cafeteria", "Locker Rooms"],
+        type: "Premium"
+      },
+      {
+        id: "g4",
+        name: "Sunrise Cricket Ground",
+        location: "Hinjewadi Phase 2",
+        image: "images/ground1.jpg",
+        price: 1500,
+        features: ["Turf Pitch", "Seating Area"],
+        type: "Standard"
+      }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('grounds-container');
+      
+      groundsDb.forEach(ground => {
+        const card = document.createElement('div');
+        card.className = 'ground-card glass-panel';
+        
+        let tagsHTML = ground.features.map(f => `<span class="feature-tag">${f}</span>`).join('');
+        
+        card.innerHTML = `
+          <img src="${ground.image}" alt="${ground.name}" class="ground-img">
+          <div class="ground-info">
+            <h3 class="ground-title">${ground.name}</h3>
+            <div class="ground-location">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              ${ground.location}
+            </div>
+            <div class="ground-features">
+              ${tagsHTML}
+            </div>
+            <div class="ground-footer">
+              <div class="ground-price">₹${ground.price} <span>/ hour</span></div>
+              <a href="booking.html?id=${ground.id}" class="btn btn-primary btn-sm">Book Now</a>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    });
+  </script>
+</body>
+</html>
